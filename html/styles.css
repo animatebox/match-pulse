@@ -1,0 +1,66 @@
+/**
+ * AnimateBox.dev — Match Pulse
+ * https://animatebox.dev
+ */
+
+.ab-match-pulse {
+  --ab-mp-color: #f3f1ec;
+  --ab-mp-match: #0b0b0c;
+  --ab-mp-match-bg: #f3f1ec;
+  --ab-mp-font: "DM Sans", "Avenir Next", "Segoe UI", sans-serif;
+  --ab-mp-size: clamp(1.15rem, 2.4vw, 1.55rem);
+  --ab-mp-leading: 1.55;
+  --ab-mp-weight: 500;
+  --ab-mp-tracking: 0.01em;
+
+  position: relative;
+  margin: 0;
+  color: var(--ab-mp-color);
+  font-family: var(--ab-mp-font);
+  font-size: var(--ab-mp-size);
+  font-weight: var(--ab-mp-weight);
+  letter-spacing: var(--ab-mp-tracking);
+  line-height: var(--ab-mp-leading);
+  cursor: pointer;
+}
+
+.ab-match-pulse [data-line] {
+  position: relative;
+  display: block;
+  margin: 0;
+  font: inherit;
+  letter-spacing: inherit;
+  color: inherit;
+}
+
+.ab-match-pulse [data-line] + [data-line] {
+  margin-top: 0.12em;
+}
+
+/* Glyphs start invisible; a match fades back from highlight to text colour */
+.ab-match-pulse .ab-match-pulse__char {
+  opacity: 0;
+  border-radius: 0.05em;
+  transition:
+    background-color 0.32s ease-out,
+    color 0.32s ease-out;
+}
+
+/* A match, highlighted at once */
+.ab-match-pulse .ab-match-pulse__char.is-match {
+  color: var(--ab-mp-match);
+  background-color: var(--ab-mp-match-bg);
+  transition: none;
+}
+
+.ab-match-pulse__sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}

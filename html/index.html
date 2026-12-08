@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Match Pulse</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+    <style>
+      :root {
+        --page-bg: #0b0b0c;
+        --page-fg: #f3f1ec;
+        --page-muted: rgba(243, 241, 236, 0.58);
+        --page-soft: rgba(243, 241, 236, 0.34);
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      html {
+        color-scheme: dark;
+        scroll-behavior: smooth;
+        scrollbar-width: thin;
+        scrollbar-color: #3f3f46 transparent;
+      }
+
+      html::-webkit-scrollbar {
+        width: 10px;
+        height: 10px;
+      }
+
+      html::-webkit-scrollbar-track {
+        background: transparent;
+      }
+
+      html::-webkit-scrollbar-thumb {
+        background-color: #3f3f46;
+        border-radius: 999px;
+        border: 2px solid transparent;
+        background-clip: content-box;
+      }
+
+      html::-webkit-scrollbar-thumb:hover {
+        background-color: #52525b;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100%;
+        color: var(--page-fg);
+        background: var(--page-bg);
+        font-family: "DM Sans", "Avenir Next", "Segoe UI", sans-serif;
+        font-optical-sizing: auto;
+        -webkit-font-smoothing: antialiased;
+        text-rendering: optimizeLegibility;
+      }
+
+      .hint {
+        position: fixed;
+        top: 1.5rem;
+        right: 1.5rem;
+        z-index: 10;
+        margin: 0;
+        font-size: 0.6875rem;
+        font-weight: 500;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: var(--page-soft);
+        pointer-events: none;
+      }
+
+      .stage {
+        width: min(720px, calc(100% - 3.5rem));
+        margin: 0 auto;
+        padding: 18vh 0 32vh;
+      }
+
+      .block {
+        min-height: 88vh;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        gap: 0;
+        padding: 3rem 0;
+      }
+
+      .block--alt {
+        background: #141416;
+        margin-inline: calc(50% - 50vw);
+        padding-inline: max(1.75rem, calc(50vw - 360px));
+        box-sizing: border-box;
+      }
+
+      .stack {
+        display: flex;
+        flex-direction: column;
+        gap: 1.75rem;
+      }
+
+      .stack--loose {
+        gap: 2.75rem;
+      }
+
+      /* Section 1 — body copy */
+      .match-body {
+        max-width: 34ch;
+        --ab-mp-size: clamp(1.2rem, 2.15vw, 1.45rem);
+        --ab-mp-weight: 400;
+        --ab-mp-leading: 1.48;
+        --ab-mp-tracking: -0.01em;
+        --ab-mp-color: rgba(243, 241, 236, 0.92);
+        --ab-mp-match: #0b0b0c;
+        --ab-mp-match-bg: #f3f1ec;
+      }
+
+      /* Section 1 — display wordmark */
+      .match-heading {
+        max-width: 10ch;
+        --ab-mp-size: clamp(4.25rem, 14vw, 7.5rem);
+        --ab-mp-weight: 400;
+        --ab-mp-leading: 0.9;
+        --ab-mp-tracking: 0.08em;
+        --ab-mp-color: var(--page-fg);
+        --ab-mp-match: #0b0b0c;
+        --ab-mp-match-bg: #f3f1ec;
+      }
+
+      /* Section 2 — large wordmark */
+      .match-headline {
+        max-width: 10ch;
+        --ab-mp-size: clamp(4.5rem, 15vw, 8rem);
+        --ab-mp-weight: 400;
+        --ab-mp-leading: 0.88;
+        --ab-mp-tracking: 0.1em;
+        --ab-mp-color: var(--page-fg);
+        --ab-mp-match: #0b0b0c;
+        --ab-mp-match-bg: #f3f1ec;
+      }
+
+      /* Section 2 — supporting paragraph */
+      .match-note {
+        max-width: 32ch;
+        --ab-mp-size: clamp(1.05rem, 1.8vw, 1.2rem);
+        --ab-mp-weight: 400;
+        --ab-mp-leading: 1.55;
+        --ab-mp-tracking: 0;
+        --ab-mp-color: var(--page-muted);
+        --ab-mp-match: #141416;
+        --ab-mp-match-bg: #f3f1ec;
+      }
+    </style>
+  </head>
+  <body>
+    <p class="hint">Click · Scroll</p>
+
+    <div class="stage">
+      <section class="block">
+        <div class="stack">
+          <div class="match-heading" id="match-heading">
+            <h1 data-line>MATCHED</h1>
+          </div>
+          <div class="match-body" id="match-body">
+            <p data-line>Query: silver. The archive scrolls past</p>
+            <p data-line>drafts, stamps, and half-cut margins.</p>
+            <p data-line>One page flares — every s lights first,</p>
+            <p data-line>then e, then the quiet letters arrive,</p>
+            <p data-line>until the whole line stands complete.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="block block--alt">
+        <div class="stack stack--loose">
+          <div class="match-headline" id="match-headline">
+            <h2 data-line>SCAN</h2>
+            <h2 data-line>PULSE</h2>
+          </div>
+          <div class="match-note" id="match-note">
+            <p data-line>Frequency first, then the rare glyphs.</p>
+            <p data-line>Highlights fade; the words remain.</p>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <script src="../vendor/gsap/dist/gsap.min.js"></script>
+    <script src="../vendor/gsap/dist/SplitText.min.js"></script>
+    <script src="./match-pulse.js"></script>
+    <script>
+      const instances = [
+        createMatchPulse("#match-heading", { autoplay: true }),
+        createMatchPulse("#match-body", { autoplay: true }),
+      ];
+
+      const inViewTargets = [
+        { el: "#match-headline", options: {} },
+        { el: "#match-note", options: {} },
+      ];
+
+      /**
+       * Create with autoplay off, then play each root when it enters the viewport.
+       * Rearms after the block fully leaves so scrolling back plays again.
+       */
+      function playWhenInView(selector, options) {
+        options = options || {};
+        const root =
+          typeof selector === "string"
+            ? document.querySelector(selector)
+            : selector;
+        if (!root) return null;
+
+        const instance = createMatchPulse(root, {
+          ...options,
+          autoplay: false,
+        });
+
+        let armed = true;
+        const playIfArmed = () => {
+          if (!armed) return;
+          armed = false;
+          instance.play();
+        };
+        const rearm = () => {
+          armed = true;
+          instance.reset();
+        };
+
+        const io = new IntersectionObserver(
+          (entries) => {
+            for (const entry of entries) {
+              if (entry.isIntersecting) playIfArmed();
+              else rearm();
+            }
+          },
+          { threshold: 0.35 },
+        );
+        io.observe(root);
+
+        const originalDestroy = instance.destroy;
+        instance.destroy = () => {
+          io.disconnect();
+          originalDestroy();
+        };
+
+        return instance;
+      }
+
+      for (const item of inViewTargets) {
+        const instance = playWhenInView(item.el, item.options);
+        if (instance) instances.push(instance);
+      }
+
+      window.addEventListener("beforeunload", () => {
+        instances.forEach((i) => i.destroy());
+      });
+    </script>
+  </body>
+</html>
